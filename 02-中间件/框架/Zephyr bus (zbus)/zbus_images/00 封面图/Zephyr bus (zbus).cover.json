@@ -1,0 +1,32 @@
+{
+  "profile_id": "code-xianlu-whiteboard-cover-v1",
+  "reference_sha256": "99f92721b00578a737b98233d4a2bfdd55e5933b6f002f95664aee767ab1ab5d",
+  "tool": "image_gen.imagegen",
+  "requested_size": [
+    1880,
+    800
+  ],
+  "actual_size": [
+    1922,
+    818
+  ],
+  "exact_size_pass": false,
+  "ratio_pass": true,
+  "layout_variant": "three-panels",
+  "overrides": {
+    "reference": "D:\\WTSD\\embedded-engineering-notes\\04-编程\\语言基础\\C++17学习计划\\00 封面图\\STL 与泛型编程-2.35比1.png"
+  },
+  "visual_review": {
+    "title_weight": "pass",
+    "palette": "pass",
+    "outline_weight": "pass",
+    "layout": "pass",
+    "verbatim_text": "pass",
+    "arrow_semantics": "pass",
+    "watermark": "pass",
+    "cropping": "pass"
+  },
+  "exceptions": [
+    "Generated resolution differs from default target; watermark above center card follows user reference placement."
+  ]
+}

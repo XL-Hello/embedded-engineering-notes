@@ -1,0 +1,39 @@
+{
+  "text": "code闲录",
+  "canvas": [
+    1672,
+    941
+  ],
+  "target_center_px": [
+    836.0,
+    470.5
+  ],
+  "ink_center_px": [
+    836.0,
+    470.0
+  ],
+  "ink_bbox_px": [
+    773,
+    456,
+    899,
+    484
+  ],
+  "max_center_error_px": 0.5,
+  "font": "C:\\Windows\\Fonts\\simkai.ttf",
+  "font_sha256": "95b3e69321f4e55f6ecf36b29d1e31a0c1205acfde0117df6472a17494c3cbd2",
+  "title_size_px": 64,
+  "watermark_size_px": 32,
+  "title_drawn": true,
+  "title_bbox_px": [
+    604,
+    65,
+    1237,
+    123
+  ],
+  "color": "#CCCCCC",
+  "opacity": 0.35,
+  "rotation_deg": 0,
+  "mode": "RGB",
+  "input_sha256": "417887ee2750ee8cbdad36d4a4db11a45b039e72038a28c890d5b434182e95c7",
+  "output_sha256": "a64f65a5cc2b9c1f754bf581364ecd7c23ea8b5e635e265afd79219a5588bf5d"
+}

@@ -1,0 +1,86 @@
+{
+  "status": "ok",
+  "images": [
+    {
+      "image": "1-章节总览.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "2-设备对象与四项职责.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "3-从硬件描述到设备实例.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "4-初始化顺序与三种状态.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "5-总线访问与同步接口.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "6-TMP112硬件与工程配置.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "7-温度采样与多实例.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "8-设备模型的项目借鉴.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    },
+    {
+      "image": "9-按故障阶段定位问题.png",
+      "mode": "RGB",
+      "size": [
+        1672,
+        941
+      ],
+      "status": "ok"
+    }
+  ]
+}

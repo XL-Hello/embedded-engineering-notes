@@ -1,0 +1,35 @@
+{
+  "profile_id": "code-xianlu-whiteboard-cover-v1",
+  "reference_sha256": "274e915837fe8aa2787ca1c4411a7efee5301b87292b541e85a1f41bfd66d66d",
+  "user_reference_sha256": "42915a6f09b4ca8ba8325b1728fa40c77b70123367f1cf5d8d2a00c756c48a94",
+  "tool": "image_gen.imagegen",
+  "requested_size": [
+    1880,
+    800
+  ],
+  "actual_size": [
+    1921,
+    819
+  ],
+  "exact_size_pass": false,
+  "ratio_pass": true,
+  "actual_aspect_ratio": 2.3455433455433456,
+  "layout_variant": "three-panels",
+  "overrides": {
+    "footer_tags": 3,
+    "reference": "User-specified career wealth article cover; original series reference also supplied"
+  },
+  "visual_review": {
+    "title_weight": "pass",
+    "palette": "pass",
+    "outline_weight": "pass",
+    "layout": "pass",
+    "verbatim_text": "pass",
+    "arrow_semantics": "pass",
+    "watermark": "pass",
+    "cropping": "pass"
+  },
+  "exceptions": [
+    "Generated native resolution differs from the 1880x800 target; delivered without resizing. Watermark placed in clear space above center panel, following user reference."
+  ]
+}

@@ -1,0 +1,15 @@
+Create one finished Chinese technical article cover, target 1880x800 pixels, landscape aspect ratio 2.35:1. Image 1 (STL cover) is the primary user-specified STYLE AND LAYOUT reference, not content to copy. Image 2 is the original series style reference. Match their heavy rounded navy handwritten marker lettering, whiteboard diagrams, spacious white background, yellow/cyan highlighter swashes and pastel rounded cards. No C++ or STL content.
+
+Style profile code-xianlu-whiteboard-cover-v1: background #FEFEFB; navy #001943; yellow #FEEDB1; cyan #D1F5FE; mint #DBFDF5; accent #FED277; watermark #DADADA. Slight brush variation. Bold nearly upright rounded handwriting for all Chinese/English. Title visible ink around 105px with thick 14-22px strokes; diagram outlines 5-7px. Flat pastel fills, subtle cyan oval ground shadows, sparse pairs of yellow accent rays. No 3D, glossy finish, heavy shadows, logos or unrelated content.
+
+Exact centered two-line title in upper region:
+"Zephyr bus (zbus)"
+"轻量软件总线"
+Yellow highlighter under first line and pale cyan under second. Preserve prominence, safe margins and reference font weight.
+
+Main composition in lower middle: three rounded illustrated cards horizontally, matching Image 1. Left header "发布者", center header "通道", right header "观察者". Arrow from left card to middle card, arrow from middle card to right card. Left card depicts simple thread/task icon sending a yellow message envelope, small label "发布消息". Middle card depicts one yellow message data block in a cyan channel container, small label "保存消息". Right card depicts three small receiving nodes with branching arrows inside the card, small label "接收通知". Arrows communicate publisher writes to channel and channel notifies observers; do not imply all observers receive a message copy. Diagram should be simple and readable, not busy.
+Below the cards, a slim dashed rounded strip like Image 1 containing EXACT text "通过通道通信，让模块解耦".
+Bottom four rounded keyword tags, exact text, left to right:
+"发布与订阅" / "通道与消息" / "同步与异步" / "观察者机制".
+Alternate pale yellow, cyan, mint, yellow fills. Footer around y=680-755.
+Required watermark exact "code闲录" light gray, small but readable, reserve clear space near canvas center (940,400) above central card heading if necessary, never overlap labels. May slightly lower main cards to provide this gap. All text must be correct. Leave clean white margins. Output one polished PNG cover.

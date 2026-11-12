@@ -1,0 +1,17 @@
+Use case: ads-marketing.
+Asset: one finished Chinese article cover.
+Input images: Image 1 is the user's specified visual style and three-panel composition reference, ordinary career wealth cover. Image 2 is the original code闲录 series style reference, use its marker lettering and palette. References are style only; replace their content completely.
+Canvas target: 1880x800 pixels, exact aspect ratio 2.35:1, landscape, opaque PNG. Keep generous safe margins and all lettering inside canvas.
+Style profile: code-xianlu-whiteboard-cover-v1. Background #FEFEFB, navy #001943, yellow fill #FEEDB1, cyan fill #D1F5FE, mint fill #DBFDF5, yellow accents #FED277, light gray watermark #DADADA. Subtle paper and brush variation.
+Heavy rounded near-upright handwritten marker Chinese lettering. Match the reference's bold hand-painted title, no thin font or serif. Outer outlines 5-7px, inner outlines 3-5px, footer outlines 3-4px on the 1880x800 canvas, rounded panel corners 28-42px. Flat pastel whiteboard illustration. No 3D or heavy shadows.
+Two centered title lines, each approximately 110px visible ink height, in upper area y=45-300 with first-line pale yellow brush underline and second-line pale cyan brush underline:
+"创业遇到低谷"
+"如何重新找到方向？"
+Make all Chinese text exact and readable. Title is the most prominent element.
+Three rounded illustrated panels across body around y=370-645, light cyan ground shadows. Left panel header "看清问题", illustration of magnifying glass over a clipboard with a simple cash flow line and checkboxes, a calm thoughtful entrepreneur. Middle panel header "小步行动", illustration of a small ascending three-step staircase with a single footprint and a checklist, suggesting a manageable test. Right panel header "持续成长", illustration of a small team of three cooperating around an upward chart and a sprout. Connect panels with two navy rightward arrows left to center to right. Avoid money piles, crosses or religious iconography; cover represents practical business reflection without caricaturing the author's faith.
+Reserve whitespace around canvas center (940,350-400) above middle panel header, place exact light gray watermark "code闲录" there, legible and not overlapping other text. This is the only watermark.
+Bottom three rounded keyword tags matching user reference three-tag footer layout, y=680-755, filled pale yellow, cyan, mint respectively, exact text left to right:
+"稳定内心"
+"复盘调整"
+"创造价值"
+Small sparse yellow paired accent rays beside panels or title. Keep every word and drawing complete inside canvas. Output one finished cover. No extra labels, slogans, logos or other text.
