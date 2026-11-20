@@ -16,7 +16,7 @@
 
 模块只需约定通道及消息格式，就能交换数据，无需直接知道另一端的线程、硬件实现或处理函数。发布者向通道写入消息后，由总线通知该通道的观察者。
 
-![zbus 典型应用架构](<./Zephyr bus (zbus)/zbus_images/zbus_overview.svg>)
+![zbus 典型应用架构](./配图/zbus_overview.svg)
 
 *图 1-1：业务逻辑通过 zbus 与硬件相关模块交互。模块之间的联系由通道表达。*
 
@@ -35,7 +35,7 @@
 
 ### 1.3、贯穿案例：采样、聚合与无线发送
 
-![基于传感器的 zbus 应用](<./Zephyr bus (zbus)/zbus_images/zbus_operations.svg>)
+![基于传感器的 zbus 应用](./配图/zbus_operations.svg)
 
 *图 1-2：定时触发、传感器采样、数据聚合、无线发送和状态指示通过不同通道连接。*
 
@@ -58,7 +58,7 @@
 
 ### 2.1、通道、消息与分发器
 
-![zbus 组成结构](<./Zephyr bus (zbus)/zbus_images/zbus_anatomy.svg>)
+![zbus 组成结构](./配图/zbus_anatomy.svg)
 
 *图 2-1：通道包含消息及控制元数据，VDED 负责在发布或通知时向观察者分发。*
 
@@ -74,7 +74,7 @@
 
 ### 2.2、四种观察者：决定拿到什么、在哪里处理
 
-![zbus 观察者类型](<./Zephyr bus (zbus)/zbus_images/zbus_type_of_observers.svg>)
+![zbus 观察者类型](./配图/zbus_type_of_observers.svg)
 
 *图 2-2：不同观察者通过直接访问、工作队列、通知队列或消息副本接收更新。*
 
@@ -95,7 +95,7 @@
 
 观察关系可以通过 `ZBUS_CHAN_DEFINE()`、`ZBUS_CHAN_ADD_OBS()` 静态建立，也可以在运行时添加。
 
-![观察者与观察关系的屏蔽](<./Zephyr bus (zbus)/zbus_images/zbus_observation_mask.svg>)
+![观察者与观察关系的屏蔽](./配图/zbus_observation_mask.svg)
 
 *图 2-3：关闭整个观察者与屏蔽某个通道上的观察关系，作用范围不同；橙色关系表示运行时创建的观察关系。*
 
@@ -139,7 +139,7 @@ VDED 没有独立的固定分发线程。线程发布时，它在线程上下文
 
 ### 3.3、发布者优先级较高时
 
-![VDED 示例场景](<./Zephyr bus (zbus)/zbus_images/zbus_publishing_process_example_scenario.svg>)
+![VDED 示例场景](./配图/zbus_publishing_process_example_scenario.svg)
 
 *图 3-1：T1 发布通道 A；L1、L2 为监听器，MS1、MS2 为消息订阅者，S1 为普通订阅者。*
 
@@ -156,7 +156,7 @@ ZBUS_CHAN_DEFINE(a_chan,
 
 `struct a_msg` 为原文中的示意类型。下图使用 `T1 > MS1 > MS2 > S1` 表示调度优先级由高到低，而不是 Zephyr 优先级数值的大小关系。
 
-![发布者优先级较高时的分发时序](<./Zephyr bus (zbus)/zbus_images/zbus_publishing_process_example.svg>)
+![发布者优先级较高时的分发时序](./配图/zbus_publishing_process_example.svg)
 
 *图 3-2：T1 的优先级高于消费线程，VDED 先完成分发，消费线程随后按调度条件运行。*
 
@@ -171,7 +171,7 @@ ZBUS_CHAN_DEFINE(a_chan,
 
 ### 3.4、发布者优先级较低时
 
-![发布者优先级较低时的分发时序](<./Zephyr bus (zbus)/zbus_images/zbus_publishing_process_example2.svg>)
+![发布者优先级较低时的分发时序](./配图/zbus_publishing_process_example2.svg)
 
 *图 3-3：T1 < MS1 < MS2 < S1，消息订阅者可能在 VDED 尚未完成时抢占发布者。*
 
@@ -188,7 +188,7 @@ S1 收到的只是通道引用，即使获得 CPU，读取通道仍需等通道�
 
 zbus 使用 Highest Locker Protocol（HLP，最高锁定者协议），根据通道的 Highest Observer Priority（HOP，最高观察者优先级）确定发布者的临时优先级，以减少发布过程中被抢占的次数，降低并稳定总线延迟。
 
-![启用 HLP 后的分发时序](<./Zephyr bus (zbus)/zbus_images/zbus_publishing_process_example_HLP.svg>)
+![启用 HLP 后的分发时序](./配图/zbus_publishing_process_example_HLP.svg)
 
 *图 3-4：提升发布者优先级，使 VDED 更集中地完成消息分发。*
 
@@ -508,7 +508,7 @@ zbus 使用 Iterable Sections 支持遍历已声明的通道与观察者，原�
 
 ### 6.1、代理、后端与影子通道
 
-![zbus 代理通信](<./Zephyr bus (zbus)/zbus_images/zbus_proxy_agent.svg>)
+![zbus 代理通信](./配图/zbus_proxy_agent.svg)
 
 *图 6-1：代理通过传输后端同步不同执行域的通道数据，在远端形成可观察的镜像。*
 
@@ -667,11 +667,11 @@ ZBUS_SHADOW_CHAN_DEFINE(my_channel_shadow, struct my_msg,
 
 本文以 本地保存的 Zephyr zbus 官方网页快照（该快照文件未随笔记保存） 为整理依据，对原文概念、使用方法、限制和配置进行了中文归纳，未展开翻译独立链接中的完整 API 参考和示例工程。
 
-原网页在线地址：[Zephyr bus (zbus) — Zephyr Project Documentation](https://docs.zephyrproject.org/latest/services/zbus/index.html)。该链接的 `latest` 内容会随项目更新，仓库内可参照 [Zephyr zbus 文档源码](../zephyr_simple/doc/services/zbus/index.rst)。本文标为“工程理解”的说明用于明确使用边界，不表示原文给出了额外的原子性、业务确认或跨域可靠性保证。
+原网页在线地址：[Zephyr bus (zbus) — Zephyr Project Documentation](https://docs.zephyrproject.org/latest/services/zbus/index.html)。该链接的 `latest` 内容会随项目更新，仓库内可参照 [Zephyr zbus 文档源码](../../zephyr_simple/doc/services/zbus/index.rst)。本文标为“工程理解”的说明用于明确使用边界，不表示原文给出了额外的原子性、业务确认或跨域可靠性保证。
 
 ### 8.2、原图保存位置
 
-所有技术原图从网页配套资源目录复制到同级 `zbus_images/` 目录，文件内容保持不变，Markdown 使用相对路径引用，离线阅读不依赖在线图片服务。
+所有技术原图从网页配套资源目录复制到同级 `配图/` 目录，文件内容保持不变，Markdown 使用相对路径引用，离线阅读不依赖在线图片服务。
 
 | 图号 | 原图文件 | 说明 |
 | --- | --- | --- |
