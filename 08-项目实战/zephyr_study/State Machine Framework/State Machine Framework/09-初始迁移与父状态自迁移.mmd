@@ -1,0 +1,8 @@
+stateDiagram-v2
+    direction LR
+    [*] --> PARENT: 初始化到父状态
+    state PARENT {
+        [*] --> S0: 默认初始子状态
+        S0 --> S1: 业务迁移
+    }
+    PARENT --> PARENT: 父状态 Run 发起自迁移

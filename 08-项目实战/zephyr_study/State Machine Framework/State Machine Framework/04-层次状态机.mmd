@@ -1,0 +1,8 @@
+stateDiagram-v2
+    direction TB
+    [*] --> S0: 初始化到 S0
+    state PARENT {
+        S0 --> S1: 切换
+    }
+    S1 --> S2: 离开父状态
+    S2 --> S0: 返回父状态

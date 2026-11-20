@@ -1,0 +1,8 @@
+flowchart TD
+    I["smf_set_initial：设置初始状态并执行进入动作"] --> W["应用等待输入或周期到达"]
+    W --> R["调用 smf_run_state"]
+    R --> A["执行当前状态的 Run；按需传播或迁移"]
+    A --> Q{"smf_run_state 返回非零？"}
+    Q -->|否| W
+    Q -->|是| E["处理终止码，停止调用"]
+    T["动作中调用 smf_set_terminate，设置非零终止码"] -.-> Q

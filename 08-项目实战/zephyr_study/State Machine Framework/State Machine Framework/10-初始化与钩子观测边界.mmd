@@ -1,0 +1,9 @@
+flowchart TD
+    I["smf_set_initial"] --> Z["钩子指针重置为 NULL"]
+    Z --> E["执行初始状态及祖先的 Entry"]
+    E --> H["smf_set_hooks：安装钩子"]
+    H --> R["后续调用 smf_run_state"]
+    R --> A["on_action：在已定义动作执行前通知"]
+    R --> T["on_transition：状态指针更新后、进入动作前通知"]
+    R --> X["on_error：检测到非法操作时通知"]
+    E -.-> N["初始化期间的 Entry 不会被这些钩子捕获"]

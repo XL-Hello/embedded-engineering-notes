@@ -1,0 +1,19 @@
+sequenceDiagram
+    participant App as 应用
+    participant P as PARENT
+    participant A as S0
+    participant B as S1
+    participant C as S2
+    App->>P: 初始化：PARENT Entry
+    App->>A: S0 Entry
+    Note over P,B: S0 → S1：保留父状态
+    App->>A: S0 Exit
+    App->>B: S1 Entry
+    Note over P,C: S1 → S2：离开父状态
+    App->>B: S1 Exit
+    App->>P: PARENT Exit
+    App->>C: S2 Entry
+    Note over P,C: S2 → S0：重新进入父状态
+    App->>C: S2 Exit
+    App->>P: PARENT Entry
+    App->>A: S0 Entry

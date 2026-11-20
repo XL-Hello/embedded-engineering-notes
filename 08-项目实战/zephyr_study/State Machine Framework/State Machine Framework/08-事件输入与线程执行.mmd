@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant IRQ as 按键中断
+    participant EV as Zephyr 事件对象
+    participant TH as 状态机线程
+    participant SM as SMF 动作
+    TH->>EV: k_event_wait：等待输入
+    IRQ->>EV: k_event_post：设置按键事件位
+    EV-->>TH: 等待返回，取得事件位
+    TH->>TH: 保存到 button_app.events
+    TH->>SM: smf_run_state
+    SM->>SM: 检查输入并决定是否迁移
+    SM-->>TH: 返回运行结果
