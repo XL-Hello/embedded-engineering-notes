@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "流媒体链路的三段角色",
+    "locale": "zh-CN",
+    "output": "02-streaming-chain.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "source",
+      "type": "external",
+      "label": "采集端",
+      "sublabel": "IPC、手机、OBS"
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "媒体服务器",
+      "sublabel": "协议转换、录制、鉴权、ABR 转码"
+    },
+    {
+      "id": "cdn",
+      "type": "cloud",
+      "label": "大规模分发",
+      "sublabel": "CDN 与海量观众"
+    },
+    {
+      "id": "watch",
+      "type": "frontend",
+      "label": "低延迟单向观看",
+      "sublabel": "直播观众"
+    },
+    {
+      "id": "interact",
+      "type": "frontend",
+      "label": "双向实时互动",
+      "sublabel": "通话、连麦、远程控制"
+    }
+  ],
+  "connections": [
+    {
+      "id": "source-to-server",
+      "label": "RTSP / RTMP / SRT / WHIP",
+      "variant": "emphasis",
+      "from": "source",
+      "to": "server"
+    },
+    {
+      "id": "server-to-cdn",
+      "label": "HLS / LL-HLS / MPEG-DASH",
+      "variant": "emphasis",
+      "from": "server",
+      "to": "cdn"
+    },
+    {
+      "id": "server-to-watch",
+      "label": "HTTP-FLV / WHEP",
+      "variant": "emphasis",
+      "from": "server",
+      "to": "watch"
+    },
+    {
+      "id": "server-to-interact",
+      "label": "WebRTC 媒体",
+      "variant": "emphasis",
+      "from": "server",
+      "to": "interact"
+    },
+    {
+      "id": "interact-to-server",
+      "label": "WebRTC 上行",
+      "variant": "emphasis",
+      "from": "interact",
+      "to": "server"
+    }
+  ]
+}

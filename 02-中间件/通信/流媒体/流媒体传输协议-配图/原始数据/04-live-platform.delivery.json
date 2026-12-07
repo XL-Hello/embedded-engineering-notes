@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4c230b21-f23c-4bfb-b53d-532933b60980",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\04-live-platform.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\04-live-platform.html",
+  "specification": {
+    "sha256": "3065f9352354fc6871029b0aa0e8a689451ef40de5f020f1ef7b52082a0dd76d",
+    "bytes": 1756
+  },
+  "artifact": {
+    "sha256": "09690084a2934b9ffd1d9a3387ebf8e98f07a96d87b8218593216970bd324a48",
+    "bytes": 931603
+  }
+}

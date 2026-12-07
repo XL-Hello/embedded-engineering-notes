@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e167ff55-07a5-43b9-a7b7-96db929acc15",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-session-state.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-session-state.html",
+  "specification": {
+    "sha256": "727360c0079f9469eb909c0cb36f707e6fd763a54e7eb83580cc974c69a1f839",
+    "bytes": 1849
+  },
+  "artifact": {
+    "sha256": "63b1ff3704d9c8f3175834e05d5e86e3ffb88155df88495edbb75503b5e9219e",
+    "bytes": 929192
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "profile_id": "code-xianlu-whiteboard-cover-v1",
+  "reference_sha256": "50ebcfadc3086060661940ee0afdbe299cab2db06960b8574b935be52514a954",
+  "tool": "image_gen",
+  "requested_size": [
+    1880,
+    800
+  ],
+  "actual_size": [
+    1921,
+    819
+  ],
+  "exact_size_pass": false,
+  "ratio_pass": true,
+  "layout_variant": "three-panels",
+  "overrides": {
+    "reference": "创始人的品味成为公司的天花板-封面-2.35比1.png",
+    "watermark_position": "沿用用户参考图中标题与中卡之间的留白"
+  },
+  "visual_review": {
+    "title_weight": "pass",
+    "palette": "pass",
+    "outline_weight": "pass",
+    "layout": "pass",
+    "verbatim_text": "pass",
+    "arrow_semantics": "not_applicable",
+    "watermark": "pass",
+    "cropping": "pass"
+  },
+  "exceptions": [
+    "采用与用户指定参考图相同的原生像素尺寸。"
+  ]
+}

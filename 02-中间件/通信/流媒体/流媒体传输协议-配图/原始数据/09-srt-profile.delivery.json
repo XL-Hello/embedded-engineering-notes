@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "7ca42bc4-08e9-407e-9b98-7e25a4b331c8",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\09-srt-profile.archify.md",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\09-srt-profile.html",
+  "specification": {
+    "sha256": "a98e39d6efa4018d30df71731c08853323df2ea443d6825a9b7f42669aa24019",
+    "bytes": 1416
+  },
+  "artifact": {
+    "sha256": "5f8d402a47860fa348af8e41fb05be0ec1928f0b0227f03e010e0f71fcd954ac",
+    "bytes": 166007
+  },
+  "explainer": {
+    "preparedSha256": "734d529a1dcf7ec40da5246068e41928bc0e53b0c9690fd73bc163e4abcb9ebb",
+    "dependencies": []
+  }
+}

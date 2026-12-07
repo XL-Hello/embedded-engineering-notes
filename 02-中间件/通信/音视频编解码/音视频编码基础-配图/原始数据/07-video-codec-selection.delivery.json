@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "152ba3d1-04cc-449f-9688-be4fd730bcae",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\07-video-codec-selection.archify.md",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\07-video-codec-selection.html",
+  "specification": {
+    "sha256": "02dda677abd7c29a665b519ee104c60fdaa31fb2d2af1645c393f43f6fe6118c",
+    "bytes": 2002
+  },
+  "artifact": {
+    "sha256": "bb23a25841ed45eb06bd62834d3d8c720e648671fca970fa488455092dd8909c",
+    "bytes": 167556
+  },
+  "explainer": {
+    "preparedSha256": "8ee15044ea4d649855215d4ca0e19b9173f92ffd8c64e371fb71a54c2c1a4017",
+    "dependencies": []
+  }
+}

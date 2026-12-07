@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "YUV 色度抽样与常见内存排布",
+    "locale": "zh-CN",
+    "output": "02-yuv-sampling-layout.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "nodeW": 265
+  },
+  "nodes": [
+    {
+      "id": "yuv",
+      "label": "YUV 色彩空间",
+      "sublabel": "亮度 Y 与色度 UV 分离"
+    },
+    {
+      "id": "yuv444",
+      "parent": "yuv",
+      "label": "YUV 4:4:4（3.0 B/像素）",
+      "sublabel": "色度无降采样 · 后期调色与文字采集"
+    },
+    {
+      "id": "yuv422",
+      "parent": "yuv",
+      "label": "YUV 4:2:2（2.0 B/像素）",
+      "sublabel": "水平 2 像素共享 UV · 广电与 SDI"
+    },
+    {
+      "id": "yuv420",
+      "parent": "yuv",
+      "label": "YUV 4:2:0（1.5 B/像素）",
+      "sublabel": "2×2 像素共享 UV · 消费级与监控主流"
+    },
+    {
+      "id": "i420",
+      "parent": "yuv420",
+      "label": "I420 / YUV420P（三平面）",
+      "sublabel": "YYYY... | UUUU... | VVVV... · 软编常用"
+    },
+    {
+      "id": "nv12",
+      "parent": "yuv420",
+      "label": "NV12 / YUV420SP（双平面）",
+      "sublabel": "YYYY... | UVUV... · ISP 与硬编首选"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ed936607-6f85-4008-8afb-c217787a618a",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\01-codec-pipeline.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\01-codec-pipeline.html",
+  "specification": {
+    "sha256": "9586c31acc0362cb3cae21e6ce00473d10b5140e5482a03a12ef725bedcfdd30",
+    "bytes": 2584
+  },
+  "artifact": {
+    "sha256": "56592e0f2b01fcf8fb022e3736f01e372be2f3dedd87b0ba3ac75730d6834a2f",
+    "bytes": 932402
+  }
+}

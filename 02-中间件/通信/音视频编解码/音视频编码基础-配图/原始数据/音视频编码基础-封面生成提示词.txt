@@ -1,0 +1,14 @@
+Reference image: 流媒体传输协议-封面.png (style reference only).
+Generate a Chinese technical cover in the exact same whiteboard hand-drawn style (`code-xianlu-whiteboard-cover-v1`). Keep the wide landscape aspect ratio 2.35:1, warm-white paper background, deep navy heavy rounded handwritten Chinese lettering, yellow and cyan highlighter swashes, three rounded cards connected by two rightward arrows, small gray watermark `code闲录` centered above the middle card, and four rounded pill footer tags.
+
+Render the exact two-line Chinese title in the upper area (including the full-width colon at the end of line 1, no quotes):
+音视频编解码总览：
+原理、主流标准与工程选型
+
+Three middle cards connected by rightward arrows (`->`):
+1. `原始采集` (camera & microphone line-art icon)
+2. `压缩编码` (chip & compression matrix line-art icon)
+3. `封装播放` (video player screen line-art icon)
+
+Four footer pill tags:
+`H.264 / H.265` | `AV1 / VP9` | `AAC / Opus` | `MP4 / TS`

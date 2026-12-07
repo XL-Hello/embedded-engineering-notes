@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "fb79d0bf-c8f6-48e5-b408-4fede2651532",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-pull-sequence.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-pull-sequence.html",
+  "specification": {
+    "sha256": "2391c33950bd894d00c24dcb330cfbf90060390cb82137534abaf90894273723",
+    "bytes": 3982
+  },
+  "artifact": {
+    "sha256": "1bf6d421f76e312795ce1d48ca51c25061511f4a5a019dc65b9d6c3de5312a7f",
+    "bytes": 932828
+  }
+}

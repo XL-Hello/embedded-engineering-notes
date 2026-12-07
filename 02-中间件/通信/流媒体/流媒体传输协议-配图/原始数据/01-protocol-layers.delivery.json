@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a83ca826-71b3-4999-ba3c-00eb7a91ad06",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\01-protocol-layers.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\01-protocol-layers.html",
+  "specification": {
+    "sha256": "f2c2879c192c38716f809b4d835a02cb6698cbe1e8047631db4647c0fb56fa50",
+    "bytes": 1311
+  },
+  "artifact": {
+    "sha256": "56d83484aa0f2f5bdb0dd97fa29341da40c29e82c566918fdc08719b66204044",
+    "bytes": 931070
+  }
+}

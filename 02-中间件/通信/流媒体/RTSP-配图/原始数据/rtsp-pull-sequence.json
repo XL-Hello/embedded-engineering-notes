@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "RTSP 拉流时序",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-pull-sequence.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "RTSP 客户端",
+      "sublabel": "播放器 / 网关"
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "RTSP 服务端",
+      "sublabel": "摄像头 / 媒体服务器"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "y": 176,
+      "label": "OPTIONS · CSeq 1",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-2",
+      "y": 207,
+      "label": "200 OK · Public",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-3",
+      "y": 238,
+      "label": "DESCRIBE · CSeq 2",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-4",
+      "y": 269,
+      "label": "401 · WWW-Authenticate: Digest",
+      "variant": "security",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-5",
+      "y": 300,
+      "label": "DESCRIBE · CSeq 3 · Authorization",
+      "variant": "security",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-6",
+      "y": 331,
+      "label": "200 OK · Content-Base 与 SDP",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-7",
+      "y": 395,
+      "label": "视频 SETUP · interleaved=0-1",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-8",
+      "y": 426,
+      "label": "200 OK · 分配 Session",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-9",
+      "y": 457,
+      "label": "音频 SETUP · 同一 Session · interleaved=2-3",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-10",
+      "y": 488,
+      "label": "200 OK · 确认音频通道",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-11",
+      "y": 552,
+      "label": "PLAY · 聚合 URL · Session",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-12",
+      "y": 583,
+      "label": "200 OK · RTP-Info",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-13",
+      "y": 614,
+      "label": "持续输出 RTP / RTCP 交织帧",
+      "variant": "emphasis",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-14",
+      "y": 645,
+      "label": "GET_PARAMETER · Session",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-15",
+      "y": 676,
+      "label": "200 OK",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-16",
+      "y": 707,
+      "label": "TEARDOWN · Session",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-17",
+      "y": 738,
+      "label": "200 OK · 会话释放",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    }
+  ],
+  "segments": [
+    {
+      "label": "探测与 Digest 鉴权",
+      "from": 152,
+      "to": 352
+    },
+    {
+      "label": "SETUP 两条媒体轨",
+      "from": 371,
+      "to": 509
+    },
+    {
+      "label": "播放、保活与关闭",
+      "from": 528,
+      "to": 759
+    }
+  ]
+}

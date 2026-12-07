@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "端到端延迟的组成",
+    "locale": "zh-CN",
+    "output": "06-end-to-end-latency.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "source",
+      "label": "采集与传输"
+    },
+    {
+      "id": "player",
+      "label": "接收与播放"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "capture",
+      "type": "backend",
+      "label": "采集",
+      "sublabel": "摄像头和麦克风",
+      "lane": "source",
+      "col": 0
+    },
+    {
+      "id": "encode",
+      "type": "backend",
+      "label": "编码",
+      "sublabel": "含 B 帧重排缓存",
+      "lane": "source",
+      "col": 1
+    },
+    {
+      "id": "pack",
+      "type": "backend",
+      "label": "封装 / 切片",
+      "sublabel": "等待封装或分片",
+      "lane": "source",
+      "col": 2
+    },
+    {
+      "id": "network",
+      "type": "backend",
+      "label": "网络传输",
+      "sublabel": "网络链路耗时",
+      "lane": "source",
+      "col": 3
+    },
+    {
+      "id": "buffer",
+      "type": "frontend",
+      "label": "接收缓冲",
+      "sublabel": "Jitter Buffer",
+      "lane": "player",
+      "col": 3
+    },
+    {
+      "id": "decode",
+      "type": "frontend",
+      "label": "解码",
+      "sublabel": "恢复音视频帧",
+      "lane": "player",
+      "col": 4
+    },
+    {
+      "id": "render",
+      "type": "frontend",
+      "label": "渲染",
+      "sublabel": "显示画面和播放声音",
+      "lane": "player",
+      "col": 5
+    }
+  ],
+  "edges": [
+    {
+      "id": "capture-to-encode",
+      "variant": "emphasis",
+      "from": "capture",
+      "to": "encode"
+    },
+    {
+      "id": "encode-to-pack",
+      "variant": "emphasis",
+      "from": "encode",
+      "to": "pack"
+    },
+    {
+      "id": "pack-to-network",
+      "variant": "emphasis",
+      "from": "pack",
+      "to": "network"
+    },
+    {
+      "id": "network-to-buffer",
+      "variant": "emphasis",
+      "from": "network",
+      "to": "buffer"
+    },
+    {
+      "id": "buffer-to-decode",
+      "variant": "emphasis",
+      "from": "buffer",
+      "to": "decode"
+    },
+    {
+      "id": "decode-to-render",
+      "variant": "emphasis",
+      "from": "decode",
+      "to": "render"
+    }
+  ],
+  "mainPath": [
+    "capture",
+    "encode",
+    "pack",
+    "network",
+    "buffer",
+    "decode",
+    "render"
+  ]
+}

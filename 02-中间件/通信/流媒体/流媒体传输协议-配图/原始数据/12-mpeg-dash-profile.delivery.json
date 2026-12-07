@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b129d0b0-7f1d-4331-964e-486da3b0b057",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\12-mpeg-dash-profile.archify.md",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\12-mpeg-dash-profile.html",
+  "specification": {
+    "sha256": "7a5b50fc0f0ad37de4ada02a44da3e45ae097c11aab710263f2dac343ea33981",
+    "bytes": 1158
+  },
+  "artifact": {
+    "sha256": "94a94f00f103dd4187f97db7e53d8ee718fd19c4b59822d1b7cd42b3eeb75032",
+    "bytes": 163892
+  },
+  "explainer": {
+    "preparedSha256": "bf66bf8e9f707cdb11ca7d3e7f59d19b6f99759cd12f7c60a8860580047b5a7e",
+    "dependencies": []
+  }
+}

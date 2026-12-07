@@ -1,0 +1,100 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "以音频时钟为基准的音画同步决策流程",
+    "locale": "zh-CN",
+    "output": "05-av-sync-clock.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "clock",
+      "label": "主时钟与比对"
+    },
+    {
+      "id": "action",
+      "label": "视频渲染策略"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "audio_clk",
+      "type": "security",
+      "label": "音频硬件主时钟",
+      "sublabel": "按采样率匀速播放，不轻易变速",
+      "lane": "clock",
+      "col": 0
+    },
+    {
+      "id": "compare",
+      "type": "backend",
+      "label": "计算时间差 Δ",
+      "sublabel": "Δ = 视频 PTS − 音频时钟",
+      "lane": "clock",
+      "col": 1
+    },
+    {
+      "id": "normal",
+      "type": "frontend",
+      "label": "按时渲染",
+      "sublabel": "|Δ| ≤ 20~40ms，直接上屏",
+      "lane": "action",
+      "col": 1
+    },
+    {
+      "id": "delay",
+      "type": "cloud",
+      "label": "延迟等待",
+      "sublabel": "Δ > +40ms（视频太快），延长当前帧",
+      "lane": "action",
+      "col": 2
+    },
+    {
+      "id": "drop",
+      "type": "external",
+      "label": "加速或丢帧追赶",
+      "sublabel": "Δ < −40ms（视频滞后），丢弃非参考帧",
+      "lane": "action",
+      "col": 0
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "variant": "emphasis",
+      "from": "audio_clk",
+      "to": "compare"
+    },
+    {
+      "id": "e2",
+      "variant": "emphasis",
+      "label": "误差内",
+      "from": "compare",
+      "to": "normal"
+    },
+    {
+      "id": "e3",
+      "variant": "dashed",
+      "label": "视频超前",
+      "from": "compare",
+      "to": "delay"
+    },
+    {
+      "id": "e4",
+      "variant": "dashed",
+      "label": "视频落后",
+      "from": "compare",
+      "to": "drop"
+    }
+  ],
+  "mainPath": [
+    "audio_clk",
+    "compare",
+    "normal"
+  ]
+}

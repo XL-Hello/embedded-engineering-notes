@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "大型直播平台的接入与分发",
+    "locale": "zh-CN",
+    "output": "04-live-platform.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "encoder",
+      "type": "external",
+      "label": "主播端",
+      "sublabel": "OBS、专业编码器"
+    },
+    {
+      "id": "center",
+      "type": "cloud",
+      "label": "云端直播中心",
+      "sublabel": "1080p/720p/480p 转码、CMAF 封装"
+    },
+    {
+      "id": "guest",
+      "type": "frontend",
+      "label": "连麦与竞拍互动",
+      "sublabel": "SFU 转发，< 500 ms"
+    },
+    {
+      "id": "normal",
+      "type": "frontend",
+      "label": "常规互动直播",
+      "sublabel": "约 1–4 s"
+    },
+    {
+      "id": "mass",
+      "type": "frontend",
+      "label": "弱网与全球海量观众",
+      "sublabel": "CDN 缓存"
+    }
+  ],
+  "connections": [
+    {
+      "id": "encoder-to-center",
+      "label": "RTMP / SRT / WHIP",
+      "variant": "emphasis",
+      "from": "encoder",
+      "to": "center"
+    },
+    {
+      "id": "center-to-guest",
+      "label": "WebRTC",
+      "variant": "emphasis",
+      "from": "center",
+      "to": "guest"
+    },
+    {
+      "id": "center-to-normal",
+      "label": "HTTP-FLV / LL-HLS",
+      "variant": "emphasis",
+      "from": "center",
+      "to": "normal"
+    },
+    {
+      "id": "center-to-mass",
+      "label": "标准 HLS / DASH",
+      "variant": "emphasis",
+      "from": "center",
+      "to": "mass"
+    }
+  ]
+}

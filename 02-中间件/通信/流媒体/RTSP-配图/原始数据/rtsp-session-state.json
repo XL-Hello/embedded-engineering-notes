@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "RTSP 1.0 会话状态机",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-session-state.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "mainPath": [
+    "init",
+    "ready",
+    "play"
+  ],
+  "states": [
+    {
+      "id": "init",
+      "type": "start",
+      "label": "Init",
+      "sublabel": "尚未建立会话"
+    },
+    {
+      "id": "ready",
+      "type": "waiting",
+      "label": "Ready",
+      "sublabel": "已完成 SETUP"
+    },
+    {
+      "id": "play",
+      "type": "active",
+      "label": "Playing",
+      "sublabel": "服务端发送媒体"
+    },
+    {
+      "id": "record",
+      "type": "active",
+      "label": "Recording",
+      "sublabel": "服务端接收媒体"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "init-to-ready",
+      "label": "SETUP",
+      "from": "init",
+      "to": "ready"
+    },
+    {
+      "id": "ready-to-play",
+      "label": "PLAY",
+      "from": "ready",
+      "to": "play"
+    },
+    {
+      "id": "play-to-ready",
+      "label": "PAUSE",
+      "from": "play",
+      "to": "ready"
+    },
+    {
+      "id": "ready-to-record",
+      "label": "RECORD",
+      "from": "ready",
+      "to": "record"
+    },
+    {
+      "id": "record-to-ready",
+      "label": "PAUSE",
+      "from": "record",
+      "to": "ready"
+    },
+    {
+      "id": "ready-to-init",
+      "label": "TEARDOWN",
+      "from": "ready",
+      "to": "init"
+    },
+    {
+      "id": "play-to-init",
+      "label": "TEARDOWN",
+      "from": "play",
+      "to": "init"
+    },
+    {
+      "id": "record-to-init",
+      "label": "TEARDOWN",
+      "from": "record",
+      "to": "init"
+    }
+  ]
+}

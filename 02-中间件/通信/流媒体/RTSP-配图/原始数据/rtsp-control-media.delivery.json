@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "edaea2a6-be43-4b85-b21d-6e3e1fabe00a",
+  "status": "current",
+  "command": "deliver",
+  "type": "sequence",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-control-media.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-control-media.html",
+  "specification": {
+    "sha256": "832392992f8b44c28b6acf0a620fa90232e35ca5947fcffb49f74b71328083c4",
+    "bytes": 2498
+  },
+  "artifact": {
+    "sha256": "fb68456b5a1a4a649ca6e06ca3b8fd9690b4bbae30f1bfc97a4d968fc94dc0c0",
+    "bytes": 926493
+  }
+}

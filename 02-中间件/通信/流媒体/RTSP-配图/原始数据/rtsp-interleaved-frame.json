@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "TCP Interleaved 帧结构",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-interleaved-frame.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "nodeW": 205
+  },
+  "nodes": [
+    {
+      "id": "frame",
+      "label": "TCP 交织帧",
+      "sublabel": "每帧承载一个 RTP 或 RTCP 包"
+    },
+    {
+      "id": "header",
+      "label": "4 字节帧头",
+      "sublabel": "偏移 0–3",
+      "parent": "frame"
+    },
+    {
+      "id": "marker",
+      "label": "偏移 0 · $",
+      "sublabel": "1 字节，固定值 0x24",
+      "parent": "header"
+    },
+    {
+      "id": "channel",
+      "label": "偏移 1 · Channel ID",
+      "sublabel": "1 字节，SETUP 协商",
+      "parent": "header"
+    },
+    {
+      "id": "length",
+      "label": "偏移 2–3 · Length",
+      "sublabel": "2 字节，负载长度",
+      "parent": "header"
+    },
+    {
+      "id": "payload",
+      "label": "偏移 4 起 · Payload",
+      "sublabel": "Length 字节，RTP / RTCP 包",
+      "parent": "frame"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "39ea7b94-f501-419d-84e8-3a79b3b69f34",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\07-rtsp-rtp-rtcp-profile.archify.md",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\07-rtsp-rtp-rtcp-profile.html",
+  "specification": {
+    "sha256": "29fd95b6c4031bb5ee6bd08955199d73962c5db5cacbc5d2cc5b5fc71d90767e",
+    "bytes": 1511
+  },
+  "artifact": {
+    "sha256": "13d554754ec892be20721a9a9c70a6a360205d62b45ab794c95c14f332de5da1",
+    "bytes": 165246
+  },
+  "explainer": {
+    "preparedSha256": "218219caf1e0d70919899020fa8c343bdd3803ceb94c136016a288403497353f",
+    "dependencies": []
+  }
+}

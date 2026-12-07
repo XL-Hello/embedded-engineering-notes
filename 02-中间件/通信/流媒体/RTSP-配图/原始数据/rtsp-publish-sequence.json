@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "RTSP 1.0 推流时序",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-publish-sequence.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "推流端",
+      "sublabel": "嵌入式设备 / 编码器"
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "流媒体服务器",
+      "sublabel": "如 MediaMTX / ZLMediaKit"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "y": 176,
+      "label": "OPTIONS",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-2",
+      "y": 207,
+      "label": "ANNOUNCE · 提交 SDP",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-3",
+      "y": 238,
+      "label": "SETUP · mode=record",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-4",
+      "y": 302,
+      "label": "RECORD",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-5",
+      "y": 333,
+      "label": "持续发送 RTP 音视频包",
+      "variant": "emphasis",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-6",
+      "y": 364,
+      "label": "TEARDOWN",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    }
+  ],
+  "segments": [
+    {
+      "label": "描述媒体并协商传输",
+      "from": 152,
+      "to": 259
+    },
+    {
+      "label": "开始发送媒体并结束会话",
+      "from": 278,
+      "to": 385
+    }
+  ]
+}

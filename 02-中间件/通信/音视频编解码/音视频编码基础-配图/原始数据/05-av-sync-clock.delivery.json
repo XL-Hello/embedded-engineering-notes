@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "a3d3c376-7956-4dc7-b12b-c4fdf7a8115c",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\05-av-sync-clock.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\05-av-sync-clock.html",
+  "specification": {
+    "sha256": "90bbf405a4547a5bc178f7ced76b662163c9f79791427e3b907a00b71b33d35f",
+    "bytes": 2062
+  },
+  "artifact": {
+    "sha256": "42581e15ccb258925d0f3328cb777547953b49a22e1e2256b781d29ba1822179",
+    "bytes": 930237
+  }
+}

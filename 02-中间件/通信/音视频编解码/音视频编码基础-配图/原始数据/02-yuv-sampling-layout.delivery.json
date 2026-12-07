@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "deb5da63-7319-4bdb-9eb6-3929d4ecf4a5",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\02-yuv-sampling-layout.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\02-yuv-sampling-layout.html",
+  "specification": {
+    "sha256": "48bcb6a94bfe4878131f63919c94b881d8c61668755de699aef26e196ce34426",
+    "bytes": 1344
+  },
+  "artifact": {
+    "sha256": "82e63d6579ed5f92466775c6bd6a8bc489cb8cd73dba7ab4f42c48eea978b2a9",
+    "bytes": 932847
+  }
+}

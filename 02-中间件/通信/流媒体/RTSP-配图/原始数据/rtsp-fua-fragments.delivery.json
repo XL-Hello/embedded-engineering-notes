@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5c716b86-612c-4808-b900-4cfa3e12829a",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-fua-fragments.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-fua-fragments.html",
+  "specification": {
+    "sha256": "77b2adfd232dd015b63a2a9b753ee3b3d74cc9948b9aa25a6bb0d65552fde40b",
+    "bytes": 1168
+  },
+  "artifact": {
+    "sha256": "55bb153944fcb35caba62f5b73b75ce58e5763f85f63f8e9e9f0f970cb629cc9",
+    "bytes": 931820
+  }
+}

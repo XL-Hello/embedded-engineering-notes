@@ -1,0 +1,33 @@
+{
+  "profile_id": "code-xianlu-whiteboard-cover-v1",
+  "reference_sha256": "274e915837fe8aa2787ca1c4411a7efee5301b87292b541e85a1f41bfd66d66d",
+  "tool": "Built-in ImageGen edit",
+  "requested_size": [
+    1880,
+    800
+  ],
+  "actual_size": [
+    1920,
+    819
+  ],
+  "exact_size_pass": false,
+  "ratio_pass": true,
+  "layout_variant": "three-panels",
+  "overrides": {
+    "title": "流媒体传输协议全景：从采集推流到分发播放"
+  },
+  "visual_review": {
+    "title_weight": "pass",
+    "palette": "pass",
+    "outline_weight": "pass",
+    "layout": "pass",
+    "verbatim_text": "pass",
+    "arrow_semantics": "pass",
+    "watermark": "pass",
+    "cropping": "pass"
+  },
+  "exceptions": [
+    "水印沿用原封面的位置，置于媒体处理卡片上方。",
+    "保留生成图的实际像素尺寸。"
+  ]
+}

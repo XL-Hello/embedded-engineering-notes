@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "RTSP 控制面与媒体面",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-control-media.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "participants": [
+    {
+      "id": "client",
+      "type": "frontend",
+      "label": "RTSP 客户端",
+      "sublabel": "播放器 / NVR / 网关"
+    },
+    {
+      "id": "server",
+      "type": "backend",
+      "label": "RTSP 服务端",
+      "sublabel": "摄像头 / 媒体服务器"
+    }
+  ],
+  "messages": [
+    {
+      "id": "message-1",
+      "y": 176,
+      "label": "OPTIONS / DESCRIBE / SETUP",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-2",
+      "y": 207,
+      "label": "响应、Digest 质询、SDP 与 Session",
+      "variant": "return",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-3",
+      "y": 238,
+      "label": "PLAY / PAUSE / TEARDOWN",
+      "variant": "default",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-4",
+      "y": 302,
+      "label": "RTP 音视频分包（通常偶数端口）",
+      "variant": "emphasis",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-5",
+      "y": 333,
+      "label": "RTCP 发送者报告",
+      "variant": "dashed",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-6",
+      "y": 364,
+      "label": "RTCP 接收者报告（通常奇数端口）",
+      "variant": "dashed",
+      "from": "client",
+      "to": "server"
+    },
+    {
+      "id": "message-7",
+      "y": 428,
+      "label": "交织帧承载 RTP / RTCP（以 $ 开头）",
+      "variant": "emphasis",
+      "from": "server",
+      "to": "client"
+    },
+    {
+      "id": "message-8",
+      "y": 459,
+      "label": "交织帧承载 RTCP 反馈",
+      "variant": "dashed",
+      "from": "client",
+      "to": "server"
+    }
+  ],
+  "segments": [
+    {
+      "label": "控制面 · TCP 默认端口 554",
+      "from": 152,
+      "to": 259
+    },
+    {
+      "label": "媒体模式 A · 通过独立 UDP 端口传输",
+      "from": 278,
+      "to": 385
+    },
+    {
+      "label": "媒体模式 B · 与 RTSP 共用 TCP 连接",
+      "from": 404,
+      "to": 480
+    }
+  ]
+}

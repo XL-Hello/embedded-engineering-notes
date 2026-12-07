@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5c09847b-51b2-4c5d-8faf-6dab39fdfd2d",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\06-embedded-hw-codec.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\06-embedded-hw-codec.html",
+  "specification": {
+    "sha256": "f2b6ed83c690a577afd27f02ca8551e654e1f5a939ef13882434ecb3edff7f47",
+    "bytes": 2164
+  },
+  "artifact": {
+    "sha256": "8ab95841317ba4e6c497b8546736e9118e9e869f0a9a8effb567d36a42f02be5",
+    "bytes": 935591
+  }
+}

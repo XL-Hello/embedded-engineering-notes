@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "bde3a607-2350-4d51-9757-03873681b9f5",
+  "status": "current",
+  "command": "deliver",
+  "type": "explainer",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\13-webrtc-profile.archify.md",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\13-webrtc-profile.html",
+  "specification": {
+    "sha256": "727ea4ade82c9a46273be46a3b9c03f9e2222914fd872b011d8553f71c3ad720",
+    "bytes": 1905
+  },
+  "artifact": {
+    "sha256": "964dcdcb26729fd26f5988d02e4a9acd3fae486ffdf6254bc43a4b3a3fd6393b",
+    "bytes": 166724
+  },
+  "explainer": {
+    "preparedSha256": "cf15f4263db623b38404552868412ee2e4aa92054a83ba558cb3b9f6b11c8ee0",
+    "dependencies": []
+  }
+}

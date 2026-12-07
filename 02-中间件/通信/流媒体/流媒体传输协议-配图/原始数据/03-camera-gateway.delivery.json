@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "4ba9d40f-8d73-4eb4-8ca1-9a1b033d9c9e",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\03-camera-gateway.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\03-camera-gateway.html",
+  "specification": {
+    "sha256": "677417c9f78425810f946ffb11033b5ad189213088e10060295f51d37f1fe465",
+    "bytes": 1817
+  },
+  "artifact": {
+    "sha256": "f5e857bcb04e50a8cd4c940c2f228a0c800af2b1a19692fcc1d69654abcc6ddd",
+    "bytes": 931977
+  }
+}

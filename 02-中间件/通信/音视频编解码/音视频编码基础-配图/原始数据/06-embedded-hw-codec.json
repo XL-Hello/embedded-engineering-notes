@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "嵌入式音视频软硬协同架构",
+    "locale": "zh-CN",
+    "output": "06-embedded-hw-codec.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "cam",
+      "type": "external",
+      "label": "Camera / ISP",
+      "sublabel": "V4L2 输出 NV12 帧"
+    },
+    {
+      "id": "mic",
+      "type": "external",
+      "label": "Mic / I2S",
+      "sublabel": "ALSA 采集 PCM 裸流"
+    },
+    {
+      "id": "vpu",
+      "type": "security",
+      "label": "硬件 VPU 编码器",
+      "sublabel": "MPP / V4L2 M2M · 零拷贝硬编"
+    },
+    {
+      "id": "cpu_audio",
+      "type": "backend",
+      "label": "CPU 音频软编",
+      "sublabel": "libopus / AAC / G.711"
+    },
+    {
+      "id": "muxer",
+      "type": "backend",
+      "label": "封装与转发引擎",
+      "sublabel": "对齐 PTS/DTS · 零转码复用"
+    },
+    {
+      "id": "stream",
+      "type": "cloud",
+      "label": "实时推流",
+      "sublabel": "RTSP / SRT / WebRTC"
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "本地防掉电录像",
+      "sublabel": "MPEG-TS / fMP4"
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "label": "DMA NV12",
+      "variant": "emphasis",
+      "from": "cam",
+      "to": "vpu"
+    },
+    {
+      "id": "c2",
+      "label": "PCM",
+      "variant": "emphasis",
+      "from": "mic",
+      "to": "cpu_audio"
+    },
+    {
+      "id": "c3",
+      "label": "H.264 / H.265 NALU",
+      "variant": "emphasis",
+      "from": "vpu",
+      "to": "muxer"
+    },
+    {
+      "id": "c4",
+      "label": "Opus / AAC 帧",
+      "variant": "emphasis",
+      "from": "cpu_audio",
+      "to": "muxer"
+    },
+    {
+      "id": "c5",
+      "label": "低延迟网络传输",
+      "variant": "emphasis",
+      "from": "muxer",
+      "to": "stream"
+    },
+    {
+      "id": "c6",
+      "label": "切片落盘",
+      "variant": "emphasis",
+      "from": "muxer",
+      "to": "storage"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "含 B 帧时的显示顺序（PTS）与解码顺序（DTS）分离",
+    "locale": "zh-CN",
+    "output": "04-pts-dts-gop.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "pts",
+      "label": "显示顺序（PTS · 播放画面）"
+    },
+    {
+      "id": "dts",
+      "label": "解码顺序（DTS · 码流送解）"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "p_i1",
+      "type": "security",
+      "label": "IDR (1)",
+      "sublabel": "关键帧 · 独立解码",
+      "lane": "pts",
+      "col": 0
+    },
+    {
+      "id": "p_b2",
+      "type": "frontend",
+      "label": "B (2)",
+      "sublabel": "参考 I(1) 与 P(4)",
+      "lane": "pts",
+      "col": 1
+    },
+    {
+      "id": "p_b3",
+      "type": "frontend",
+      "label": "B (3)",
+      "sublabel": "参考 I(1) 与 P(4)",
+      "lane": "pts",
+      "col": 2
+    },
+    {
+      "id": "p_p4",
+      "type": "backend",
+      "label": "P (4)",
+      "sublabel": "参考 I(1)",
+      "lane": "pts",
+      "col": 3
+    },
+    {
+      "id": "p_b5",
+      "type": "frontend",
+      "label": "B (5)",
+      "sublabel": "参考 P(4) 与 P(7)",
+      "lane": "pts",
+      "col": 4
+    },
+    {
+      "id": "p_p7",
+      "type": "backend",
+      "label": "P (7)",
+      "sublabel": "参考 P(4)",
+      "lane": "pts",
+      "col": 5
+    },
+    {
+      "id": "d_i1",
+      "type": "security",
+      "label": "1 · 解 IDR (1)",
+      "sublabel": "DTS=1 / PTS=1",
+      "lane": "dts",
+      "col": 0
+    },
+    {
+      "id": "d_p4",
+      "type": "backend",
+      "label": "2 · 先解 P (4)",
+      "sublabel": "DTS=2 / PTS=4",
+      "lane": "dts",
+      "col": 1
+    },
+    {
+      "id": "d_b2",
+      "type": "frontend",
+      "label": "3 · 解 B (2)",
+      "sublabel": "DTS=3 / PTS=2",
+      "lane": "dts",
+      "col": 2
+    },
+    {
+      "id": "d_b3",
+      "type": "frontend",
+      "label": "4 · 解 B (3)",
+      "sublabel": "DTS=4 / PTS=3",
+      "lane": "dts",
+      "col": 3
+    },
+    {
+      "id": "d_p7",
+      "type": "backend",
+      "label": "5 · 先解 P (7)",
+      "sublabel": "DTS=5 / PTS=7",
+      "lane": "dts",
+      "col": 4
+    },
+    {
+      "id": "d_b5",
+      "type": "frontend",
+      "label": "6 · 解 B (5)",
+      "sublabel": "DTS=6 / PTS=5",
+      "lane": "dts",
+      "col": 5
+    }
+  ],
+  "edges": [
+    {
+      "id": "pe1",
+      "variant": "emphasis",
+      "from": "p_i1",
+      "to": "p_b2"
+    },
+    {
+      "id": "pe2",
+      "variant": "emphasis",
+      "from": "p_b2",
+      "to": "p_b3"
+    },
+    {
+      "id": "pe3",
+      "variant": "emphasis",
+      "from": "p_b3",
+      "to": "p_p4"
+    },
+    {
+      "id": "pe4",
+      "variant": "emphasis",
+      "from": "p_p4",
+      "to": "p_b5"
+    },
+    {
+      "id": "pe5",
+      "variant": "emphasis",
+      "from": "p_b5",
+      "to": "p_p7"
+    },
+    {
+      "id": "de1",
+      "variant": "emphasis",
+      "from": "d_i1",
+      "to": "d_p4"
+    },
+    {
+      "id": "de2",
+      "variant": "emphasis",
+      "from": "d_p4",
+      "to": "d_b2"
+    },
+    {
+      "id": "de3",
+      "variant": "emphasis",
+      "from": "d_b2",
+      "to": "d_b3"
+    },
+    {
+      "id": "de4",
+      "variant": "emphasis",
+      "from": "d_b3",
+      "to": "d_p7"
+    },
+    {
+      "id": "de5",
+      "variant": "emphasis",
+      "from": "d_p7",
+      "to": "d_b5"
+    }
+  ],
+  "mainPath": [
+    "d_i1",
+    "d_p4",
+    "d_b2",
+    "d_b3",
+    "d_p7",
+    "d_b5"
+  ]
+}

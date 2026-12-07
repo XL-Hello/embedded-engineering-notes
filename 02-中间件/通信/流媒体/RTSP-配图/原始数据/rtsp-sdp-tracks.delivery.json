@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "f541478e-eb3e-434e-b750-47a9d5a827c1",
+  "status": "current",
+  "command": "deliver",
+  "type": "tree",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-sdp-tracks.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\RTSP-配图\\原始数据\\rtsp-sdp-tracks.html",
+  "specification": {
+    "sha256": "b00c22d80451fc0c0df71d0f6dddb898d8794f5a3163f0b4c7ad14ad145e1952",
+    "bytes": 1518
+  },
+  "artifact": {
+    "sha256": "eb8940e827591df6989834a12dfef3352e5b48fe2f54af0e42e7b4d51e902938",
+    "bytes": 936343
+  }
+}

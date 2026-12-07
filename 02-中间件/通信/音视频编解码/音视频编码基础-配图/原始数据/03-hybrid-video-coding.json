@@ -1,0 +1,164 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "现代混合视频编码五大核心步骤",
+    "locale": "zh-CN",
+    "output": "03-hybrid-video-coding.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "forward",
+      "label": "主编码链路（压缩输出）"
+    },
+    {
+      "id": "recon",
+      "label": "重建反馈环路（供后续帧预测）"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw",
+      "type": "external",
+      "label": "原始 YUV 帧",
+      "sublabel": "通常为 YUV 4:2:0",
+      "lane": "forward",
+      "col": 0
+    },
+    {
+      "id": "predict",
+      "type": "backend",
+      "label": "1 · 帧内 / 帧间预测",
+      "sublabel": "去除空间与时间冗余，求残差",
+      "lane": "forward",
+      "col": 1
+    },
+    {
+      "id": "transform",
+      "type": "backend",
+      "label": "2 · 频域变换",
+      "sublabel": "DCT / DST 集中低频能量",
+      "lane": "forward",
+      "col": 2
+    },
+    {
+      "id": "quant",
+      "type": "security",
+      "label": "3 · 量化（QP）",
+      "sublabel": "有损核心：丢弃高频细节",
+      "lane": "forward",
+      "col": 3
+    },
+    {
+      "id": "entropy",
+      "type": "backend",
+      "label": "4 · 熵编码",
+      "sublabel": "CABAC / CAVLC 无损统计压缩",
+      "lane": "forward",
+      "col": 4
+    },
+    {
+      "id": "bitstream",
+      "type": "cloud",
+      "label": "压缩码流",
+      "sublabel": "NALU / OBU 输出",
+      "lane": "forward",
+      "col": 5
+    },
+    {
+      "id": "inv",
+      "type": "frontend",
+      "label": "5a · 反量化与反变换",
+      "sublabel": "还原重建残差块",
+      "lane": "recon",
+      "col": 3
+    },
+    {
+      "id": "filter",
+      "type": "frontend",
+      "label": "5b · 环路滤波",
+      "sublabel": "Deblocking 消除块效应",
+      "lane": "recon",
+      "col": 2
+    },
+    {
+      "id": "dpb",
+      "type": "database",
+      "label": "5c · 参考帧缓冲 (DPB)",
+      "sublabel": "缓存重建帧供下一帧预测",
+      "lane": "recon",
+      "col": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "variant": "emphasis",
+      "from": "raw",
+      "to": "predict"
+    },
+    {
+      "id": "e2",
+      "variant": "emphasis",
+      "label": "残差块",
+      "from": "predict",
+      "to": "transform"
+    },
+    {
+      "id": "e3",
+      "variant": "emphasis",
+      "from": "transform",
+      "to": "quant"
+    },
+    {
+      "id": "e4",
+      "variant": "emphasis",
+      "from": "quant",
+      "to": "entropy"
+    },
+    {
+      "id": "e5",
+      "variant": "emphasis",
+      "from": "entropy",
+      "to": "bitstream"
+    },
+    {
+      "id": "r1",
+      "variant": "dashed",
+      "from": "quant",
+      "to": "inv"
+    },
+    {
+      "id": "r2",
+      "variant": "dashed",
+      "from": "inv",
+      "to": "filter"
+    },
+    {
+      "id": "r3",
+      "variant": "dashed",
+      "from": "filter",
+      "to": "dpb"
+    },
+    {
+      "id": "r4",
+      "variant": "dashed",
+      "label": "参考帧",
+      "from": "dpb",
+      "to": "predict"
+    }
+  ],
+  "mainPath": [
+    "raw",
+    "predict",
+    "transform",
+    "quant",
+    "entropy",
+    "bitstream"
+  ]
+}

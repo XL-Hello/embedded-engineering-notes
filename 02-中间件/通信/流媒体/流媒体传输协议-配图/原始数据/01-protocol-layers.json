@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "流媒体链路的五层职责",
+    "locale": "zh-CN",
+    "output": "01-protocol-layers.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "nodeW": 220
+  },
+  "nodes": [
+    {
+      "id": "streaming",
+      "label": "流媒体链路",
+      "sublabel": "按职责划分"
+    },
+    {
+      "id": "playback",
+      "parent": "streaming",
+      "label": "5 · 播放与应用",
+      "sublabel": "缓冲、解码、音画同步、渲染"
+    },
+    {
+      "id": "control",
+      "parent": "streaming",
+      "label": "4 · 会话控制",
+      "sublabel": "RTSP、SDP、SIP、WHIP/WHEP"
+    },
+    {
+      "id": "packaging",
+      "parent": "streaming",
+      "label": "3 · 封装与分包",
+      "sublabel": "RTP 负载、FLV、MPEG-TS、fMP4"
+    },
+    {
+      "id": "transport",
+      "parent": "streaming",
+      "label": "2 · 网络传输",
+      "sublabel": "UDP、TCP、HTTP/HTTPS、QUIC"
+    },
+    {
+      "id": "coding",
+      "parent": "streaming",
+      "label": "1 · 音视频编码",
+      "sublabel": "H.264、H.265、AV1、AAC、Opus"
+    }
+  ]
+}

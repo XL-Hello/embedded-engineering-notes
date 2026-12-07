@@ -1,0 +1,129 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "编解码在音视频全链路中的位置",
+    "locale": "zh-CN",
+    "output": "01-codec-pipeline.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "lanes": [
+    {
+      "id": "send",
+      "label": "发送端：采集与压缩"
+    },
+    {
+      "id": "recv",
+      "label": "接收端：还原与播放"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "capture",
+      "type": "external",
+      "label": "采集与预处理",
+      "sublabel": "ISP / RGB转YUV / 降噪 / AEC",
+      "lane": "send",
+      "col": 0
+    },
+    {
+      "id": "encode",
+      "type": "backend",
+      "label": "1 · 编码层 (Codec)",
+      "sublabel": "H.264 / H.265 / AV1 / AAC / Opus",
+      "lane": "send",
+      "col": 1
+    },
+    {
+      "id": "mux",
+      "type": "backend",
+      "label": "2 · 封装层 (Container)",
+      "sublabel": "MP4 / FLV / MPEG-TS / MKV",
+      "lane": "send",
+      "col": 2
+    },
+    {
+      "id": "transport",
+      "type": "cloud",
+      "label": "3 · 传输层 (Protocol)",
+      "sublabel": "RTSP+RTP / RTMP / SRT / HLS / WebRTC",
+      "lane": "send",
+      "col": 3
+    },
+    {
+      "id": "demux",
+      "type": "frontend",
+      "label": "解封装 (Demux)",
+      "sublabel": "分离音视频轨与时间戳",
+      "lane": "recv",
+      "col": 3
+    },
+    {
+      "id": "decode",
+      "type": "frontend",
+      "label": "解码 (Codec)",
+      "sublabel": "码流还原为 YUV 与 PCM",
+      "lane": "recv",
+      "col": 4
+    },
+    {
+      "id": "render",
+      "type": "frontend",
+      "label": "音画同步与渲染",
+      "sublabel": "按 PTS/DTS 对齐输出画面与声音",
+      "lane": "recv",
+      "col": 5
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "variant": "emphasis",
+      "from": "capture",
+      "to": "encode"
+    },
+    {
+      "id": "e2",
+      "variant": "emphasis",
+      "from": "encode",
+      "to": "mux"
+    },
+    {
+      "id": "e3",
+      "variant": "emphasis",
+      "from": "mux",
+      "to": "transport"
+    },
+    {
+      "id": "e4",
+      "variant": "emphasis",
+      "from": "transport",
+      "to": "demux"
+    },
+    {
+      "id": "e5",
+      "variant": "emphasis",
+      "from": "demux",
+      "to": "decode"
+    },
+    {
+      "id": "e6",
+      "variant": "emphasis",
+      "from": "decode",
+      "to": "render"
+    }
+  ],
+  "mainPath": [
+    "capture",
+    "encode",
+    "mux",
+    "transport",
+    "demux",
+    "decode",
+    "render"
+  ]
+}

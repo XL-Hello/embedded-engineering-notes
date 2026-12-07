@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "嵌入式摄像头与物联网监控",
+    "locale": "zh-CN",
+    "output": "03-camera-gateway.html",
+    "quality_profile": "showcase",
+    "animation": "none",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "camera",
+      "type": "external",
+      "label": "IPC / 嵌入式板卡",
+      "sublabel": "Camera → V4L2 → H.264/H.265 硬编码"
+    },
+    {
+      "id": "gateway",
+      "type": "backend",
+      "label": "边缘网关 / 流媒体服务器",
+      "sublabel": "MediaMTX、ZLMediaKit、SRS"
+    },
+    {
+      "id": "lan",
+      "type": "frontend",
+      "label": "局域网观看",
+      "sublabel": "NVR、VLC、桌面客户端"
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "网页管理后台",
+      "sublabel": "实时预览"
+    },
+    {
+      "id": "mobile",
+      "type": "frontend",
+      "label": "移动端和历史回放",
+      "sublabel": "通过分片播放"
+    }
+  ],
+  "connections": [
+    {
+      "id": "camera-to-gateway",
+      "label": "内网 RTSP / 公网 SRT、GB28181",
+      "variant": "emphasis",
+      "from": "camera",
+      "to": "gateway"
+    },
+    {
+      "id": "gateway-to-lan",
+      "label": "RTSP",
+      "variant": "emphasis",
+      "from": "gateway",
+      "to": "lan"
+    },
+    {
+      "id": "gateway-to-web",
+      "label": "WebRTC (WHEP) / HTTP-FLV",
+      "variant": "emphasis",
+      "from": "gateway",
+      "to": "web"
+    },
+    {
+      "id": "gateway-to-mobile",
+      "label": "HLS / LL-HLS",
+      "variant": "emphasis",
+      "from": "gateway",
+      "to": "mobile"
+    }
+  ]
+}

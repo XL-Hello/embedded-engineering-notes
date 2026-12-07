@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "H.264 NALU 的 RTP 分包",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-fua-fragments.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "nodeW": 205
+  },
+  "nodes": [
+    {
+      "id": "nalu",
+      "label": "H.264 NALU",
+      "sublabel": "按单个 RTP 包的负载预算决定"
+    },
+    {
+      "id": "single",
+      "label": "Single NAL Unit",
+      "sublabel": "一个 RTP 包即可容纳",
+      "parent": "nalu"
+    },
+    {
+      "id": "fua",
+      "label": "FU-A",
+      "sublabel": "分成多个 RTP 包，按序重组",
+      "parent": "nalu"
+    },
+    {
+      "id": "first",
+      "label": "首片",
+      "sublabel": "S=1，E=0",
+      "parent": "fua"
+    },
+    {
+      "id": "middle",
+      "label": "中间片",
+      "sublabel": "S=0，E=0",
+      "parent": "fua"
+    },
+    {
+      "id": "last",
+      "label": "末片",
+      "sublabel": "S=0，E=1；帧结束时 M=1",
+      "parent": "fua"
+    }
+  ]
+}

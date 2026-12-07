@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e122a256-b632-48e7-b521-390142eccaf1",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\06-end-to-end-latency.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\流媒体\\流媒体传输协议-配图\\06-end-to-end-latency.html",
+  "specification": {
+    "sha256": "4658e964d7b75ffb03ab9c1f403127813c353dc883eddc48834e4088c3f2c0a3",
+    "bytes": 2617
+  },
+  "artifact": {
+    "sha256": "45c757d2f21573c4d4f8f96cc94cd4d045ce6fe0c298301c0dbf5a76ca7ad612",
+    "bytes": 931371
+  }
+}

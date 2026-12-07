@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d57e7b91-b08f-4de7-9c82-7fd23eb9e433",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\03-hybrid-video-coding.json",
+  "output": "D:\\WTSD\\embedded-engineering-notes\\02-中间件\\通信\\音视频编解码\\音视频编码基础-配图\\原始数据\\03-hybrid-video-coding.html",
+  "specification": {
+    "sha256": "789e8b02b6662b52bd56b99502e49828ba198c8e1152302f78f87ce461deca4c",
+    "bytes": 3320
+  },
+  "artifact": {
+    "sha256": "1e7f7cfa179edbd8d1d7d0998aa38fc10989975e98061c9c390987e64e158193",
+    "bytes": 937064
+  }
+}

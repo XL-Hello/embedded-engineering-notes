@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "diagram_type": "tree",
+  "meta": {
+    "title": "SDP 会话信息与媒体轨",
+    "locale": "zh-CN",
+    "animation": "none",
+    "output": "rtsp-sdp-tracks.html",
+    "quality_profile": "showcase",
+    "legend": {
+      "mode": "hidden"
+    }
+  },
+  "layout": {
+    "direction": "right",
+    "nodeW": 205
+  },
+  "nodes": [
+    {
+      "id": "sdp",
+      "label": "DESCRIBE 响应",
+      "sublabel": "SDP 描述"
+    },
+    {
+      "id": "session",
+      "label": "会话级描述",
+      "sublabel": "a=control:* 对应聚合控制",
+      "parent": "sdp"
+    },
+    {
+      "id": "video",
+      "label": "视频轨 · PT 96",
+      "sublabel": "H.264 / 90 kHz",
+      "parent": "sdp"
+    },
+    {
+      "id": "audio",
+      "label": "音频轨 · PT 97",
+      "sublabel": "MPEG4-GENERIC / 16 kHz / 单声道",
+      "parent": "sdp"
+    },
+    {
+      "id": "video-fmtp",
+      "label": "a=fmtp:96",
+      "sublabel": "分包模式与 SPS / PPS",
+      "parent": "video"
+    },
+    {
+      "id": "video-control",
+      "label": "a=control:trackID=0",
+      "sublabel": "视频 SETUP 控制地址",
+      "parent": "video"
+    },
+    {
+      "id": "audio-fmtp",
+      "label": "a=fmtp:97",
+      "sublabel": "AAC 参数与 config",
+      "parent": "audio"
+    },
+    {
+      "id": "audio-control",
+      "label": "a=control:trackID=1",
+      "sublabel": "音频 SETUP 控制地址",
+      "parent": "audio"
+    }
+  ]
+}
