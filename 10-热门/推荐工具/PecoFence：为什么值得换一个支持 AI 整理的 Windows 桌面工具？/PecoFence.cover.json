@@ -1,0 +1,34 @@
+{
+  "profile_id": "code-xianlu-whiteboard-cover-v1",
+  "reference_sha256": "9a28ed86d29e793c450b765dce5809d427d1bfbf09a14b4159ed6a16ea4d07d5",
+  "tool": "image_gen; Pillow Lanczos resize",
+  "requested_size": [
+    1880,
+    800
+  ],
+  "actual_size": [
+    1880,
+    800
+  ],
+  "exact_size_pass": true,
+  "ratio_pass": true,
+  "layout_variant": "three-panels",
+  "overrides": {
+    "reference": "小狼毫 + 雾凇拼音-封面-2.35比1.png",
+    "watermark_position": "标题第二行与中卡之间的中央留白",
+    "secondary_reference": "tech-cover/assets/style-reference.png"
+  },
+  "visual_review": {
+    "title_weight": "pass",
+    "palette": "pass",
+    "outline_weight": "pass",
+    "layout": "pass",
+    "verbatim_text": "pass",
+    "arrow_semantics": "pass",
+    "watermark": "pass",
+    "cropping": "pass"
+  },
+  "exceptions": [
+    "生图原始尺寸为 1921×819，使用 Lanczos 缩放至 1880×800；两个方向缩放比例略有差异。"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+    "profile_id":  "code-xianlu-whiteboard-cover-v1",
+    "reference_sha256":  "274e915837fe8aa2787ca1c4411a7efee5301b87292b541e85a1f41bfd66d",
+    "tool":  "image_gen",
+    "requested_size":  [
+                           1880,
+                           800
+                       ],
+    "actual_size":  [
+                        1880,
+                        800
+                    ],
+    "exact_size_pass":  true,
+    "ratio_pass":  true,
+    "layout_variant":  "three-panels",
+    "overrides":  {
+                      "reference":  "小狼毫 + 雾凇拼音-封面-2.35比1.png",
+                      "reference_sha256":  "9a28ed86d29e793c450b765dce5809d427d1bfbf09a14b4159ed6a16ea4d07d5",
+                      "watermark_position":  "标题第二行与中卡之间的中央留白"
+                  },
+    "visual_review":  {
+                          "palette":  "pass",
+                          "title_weight":  "pass",
+                          "cropping":  "pass",
+                          "arrow_semantics":  "pass",
+                          "watermark":  "pass",
+                          "outline_weight":  "pass",
+                          "layout":  "pass",
+                          "verbatim_text":  "pass"
+                      },
+    "exceptions":  [
+                       "生成原图尺寸为 1921×819；使用高质量缩放输出精确 1880×800，未裁切。",
+                       "额外气泡文字通过 image_gen 局部修复。"
+                   ]
+}
